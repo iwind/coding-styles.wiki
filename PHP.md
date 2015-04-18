@@ -11,20 +11,8 @@
 * [代码块](#代码块)
 * [注释](#注释)
 * [常用词汇](#常用词汇)
- * get
- * set
- * with
- * by
- * for
- * on
- * in
- * contains
- * remove
- * delete
- * update
- * save
- * param
- * attr
+ * 通用：get set with by for on in contains read write put remove delete update save param attr count offset size data date time
+ * 业务：user comment rating article body title subject content 
 
 #基本原则
 在编写PHP程序时，主要遵循以下几个原则：
