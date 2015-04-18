@@ -10,9 +10,17 @@
 * [接口](#接口) 
 * [注释](#注释)
 * [常用词汇](#常用词汇)
+ * get
+ * set
  * with
  * by
  * for
+ * on
+ * in
+ * contains
+ * remove
+ * param
+ * attr
 
 #基本原则
 在编写PHP程序时，主要遵循以下几个原则：
