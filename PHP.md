@@ -9,6 +9,7 @@
  * [方法](#方法)
 * [接口](#接口) 
 * [代码块](#代码块)
+* [语句](语句)
 * [注释](#注释)
 * [常用词汇](#常用词汇)
  * 通用：get set with by for on in contains read write put remove delete update save param attr count offset size data date time
@@ -41,6 +42,13 @@
 #接口
 
 #代码块
+
+#语句
+
+##if
+##switch
+##for
+##foreach
 
 #注释
 
