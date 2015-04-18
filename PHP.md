@@ -11,8 +11,9 @@
 * [代码块](#代码块)
 * [语句](语句)
 * [注释](#注释)
+* [杂项](#杂项)
 * [常用词汇](#常用词汇)
- * 通用：get set with by for on in contains read write put remove delete update save param attr count offset size data date time
+ * 通用：get set with by for on in contains read write put remove delete update save param attr count offset size data date time one find
  * 业务：user comment rating article body title subject content 
 
 #基本原则
@@ -49,7 +50,24 @@
 ##switch
 ##for
 ##foreach
+##try/catch
 
 #注释
+
+#杂项
+##花括号
+
+
+##缩进
+代码中的缩进使用Tab表示：
+~~~php
+	$ppConfigFile = PP_ROOT . "/deploy/pp.php";
+	if (!is_file($ppConfigFile)) {
+		$this->println("deploy config file '{$ppConfigFile}' not found");
+		return;
+	}
+~~~
+
+##常量
 
 #常用词汇
