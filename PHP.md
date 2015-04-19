@@ -76,19 +76,50 @@ define("PP_LANG", "zh_cn");
 
 #函数
 这里和类方法不同，函数使用小写的单词以下划线连接，并且加入前缀，比如：
+~~~php
+function pp_filter_param($param, $filter = true) {
+	...
+	return $param;
+}
 ~~~
 
+参数列表后的花括号（{），要和参数列表在同一行，且用空格分开：
+~~~php
+function pp_lang($code) {
+  ...
+} 
 ~~~
 
 除了框架程序外，应禁止不加前缀的函数。
 
+#参数列表
+无论是函数或者方法的参数定义和使用，参数名的命名都和[变量](变量)命名一致，且逗号后用空格分隔：
+~~~php
+function pp_error($code, array $params = array(), $exit = true)
+substr($fullPath, strlen(PP_LIBS) + 1)
+~~~
+
 #命名空间
+命名空间使用小写：
+~~~
+namespace pp\app\commands;
+namespace pp\dc\node;
+~~~
 
 #类
 
+##访问权限
+
+
 ##成员（属性）
 
+##静态成员
+
+##常量成员
+
 ##方法
+
+##静态方法
 
 #接口
 
@@ -108,8 +139,7 @@ define("PP_LANG", "zh_cn");
 #杂项
 ##字符串
 
-##花括号
-
+##符号
 
 ##缩进
 代码中的缩进使用Tab表示：
