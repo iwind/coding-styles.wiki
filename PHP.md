@@ -53,6 +53,14 @@ web/
   public/
 ~~~
 
+如果目录是名词，一般加入`s`：
+~~~
+classes/
+configs/
+views/
+proxies/
+~~~
+
 #文件
 类文件、接口文件名和类名（接口名）要一致：
 ~~~
