@@ -20,11 +20,13 @@
  * [if](#if)
  * [switch](#switch)
  * [while](#while)
- * [try/catch](#try/catch)
+ * [try/catch](#trycatch)
  * [闭包](#闭包)
+ * [字符串](#字符串)
  * [数组](#数组)
 * [注释](#注释)
-* [杂项](#杂项)
+* [缩进](#缩进)
+* [TODO](#TODO)
 * [常用词汇](#常用词汇)
 
 #基本原则
@@ -70,6 +72,15 @@ PHP标记要写完整的开始和结束：
 ?>
 ~~~
 
+#符号
+使用花括号（`{`、`}`）、等号（`=`）两侧通常要有空格：
+~~~php
+function read() {
+	$values = [1, 2, 3];
+	$name = "Liu";
+	$age = 18;
+}
+~~~
 #变量
 变量名使用首字母为小写的驼峰命名法：
 ~~~php
@@ -449,6 +460,17 @@ usort($values, function ($v1, $v2) {
 });
 ~~~
 
+##字符串
+字符串通常用双引号引住：
+~~~php
+$name = "Liu";
+~~~
+
+字符串中的变量用花括号引住：
+~~~php
+$description = "I have a book {$bookName}";
+~~~
+
 ##数组
 应使用新型的写法来书写数组：
 ~~~php
@@ -467,15 +489,31 @@ $ips = [
 ];
 ~~~
 
-如果数组很短且循环中
+如果数组很短，可以直接写在循环中：
+~~~php
+foreach ([ "READ", "WRITE", "DELETE", "UPDATE" ] as $action) {
+	//执行代码
+}
+~~~
 
 #注释
-#杂项
-##字符串
+所有类、接口、方法、常量、变量、函数、代码块等都应该有注释：
+~~~php
+/**
+ * 读取Cookie
+ *
+ * @param string $name Cookie名称
+ * @param mixed $default 默认值
+ * @return mixed
+ */
+function pp_cookie($name, $default = null) {
+	return isset($_COOKIE[$name]) ? $_COOKIE[$name] : $default;
+}
+~~~
 
-##符号
+如同上述代码中所示，注释的描述文字要和参数等有单行的分割。
 
-##缩进
+#缩进
 代码中的缩进使用Tab表示：
 ~~~php
 	$ppConfigFile = PP_ROOT . "/deploy/pp.php";
@@ -485,9 +523,61 @@ $ips = [
 	}
 ~~~
 
-#常用词汇
-#通用
-get set with by for on in contains read write put remove delete update save param attr count offset size data date time one find
+#TODO
+在未完成的代码或者需要优化的代码，一定要加上`@TODO`标记：
+~~~php
+/**
+ * 显示错误信息
+ *
+ * @param integer $code 错误代号
+ * @param array $params 参数集
+ * @param boolean $exit 是否直接跳出执行
+ * @TODO 支持 50x.php
+ */
+function pp_error($code, array $params = array(), $exit = true) {
 
-#业务
-user comment rating article body title subject content 
+}
+~~~
+
+在代码发布前应先巡视代码中所有的`@TODO`。
+
+#常用词汇
+这里整理了一些常用词汇，供在编码中使用：
+##通用
+ * `get` - 获取，比如`getArticles()`
+ * `set` - 设置，比如`setData($data)` 
+ * `with` - 根据...，比如`updateWithId($id, $name)`  
+ * `by` - 同`with` 
+ * `for` -为...执行...，比如`dataForId($id)` 
+ * `on` - 当...的时候，主要用于定义事件名称，比如`onUpdate()` 
+ * `at` - 在...的时间，比如`createdAt`、`updatedAt` 
+ * `as` - 转换为...，用来替换先前的`to...`，比如`asJSON()`、`asArray()` 
+ * `contains` - 包含，比如`contains($item)` 
+ * `read` - 读取
+ * `write` - 写入
+ * `put` - 放入 
+ * `remove` - 移除，比如`removeParam($name)` 
+ * `delete` - 删除，主要用于数据库操作
+ * `update` - 更改、更新，比如`updateData(array $data)`
+ * `save` - 保存
+ * `param` - 属性，主要用于外部参数
+ * `attr` - 属性，主要用于内部参数 
+ * `count` - 数量，比如`countUsers()` 
+ * `offset` - 偏移量、位置
+ * `size` - 尺寸、长度，比如每页显示数量
+ * `length` - 长度，比如数组的长度 
+ * `data` - 数据 
+ * `date` - 日期
+ * `time` - 时间戳
+ * `one` - 单个记录
+ * `all` - 所有记录 
+ * `item` - 一组数据中的条目 
+
+##业务
+ * `user` - 用户
+ * `comment` - 评论
+ * `rating` - 评分、星级 
+ * `article` - 文章
+ * `body` - 内容主体 
+ * `title` - 标题，只用于文章标题
+ * `subject` - 主题，相对于标题更加灵活，比如活动主题 
