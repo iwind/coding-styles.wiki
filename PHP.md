@@ -6,8 +6,12 @@
 * [函数](#函数)
 * [命名空间](#命名空间)
 * [类](#类)
+ * [类名](#类名)
+ * [访问权限](#访问权限)
  * [成员（属性）](#成员（属性）)
+ * [静态成员](#静态成员)
  * [方法](#方法)
+ * [静态方法](#静态方法)
 * [接口](#接口) 
 * [代码块](#代码块)
 * [语句](#语句)
@@ -93,7 +97,7 @@ function pp_lang($code) {
 除了框架程序外，应禁止不加前缀的函数。
 
 #参数列表
-无论是函数或者方法的参数定义和使用，参数名的命名都和[变量](变量)命名一致，且逗号后用空格分隔：
+无论是函数或者方法的参数定义和使用，参数名的命名都和[变量](#变量)命名一致，且逗号后用空格分隔：
 ~~~php
 function pp_error($code, array $params = array(), $exit = true)
 substr($fullPath, strlen(PP_LIBS) + 1)
@@ -101,19 +105,47 @@ substr($fullPath, strlen(PP_LIBS) + 1)
 
 #命名空间
 命名空间使用小写：
-~~~
+~~~php
 namespace pp\app\commands;
 namespace pp\dc\node;
 ~~~
 
 #类
 
-##访问权限
+#类名
+使用单词首字母大写的命名方法：
+~~~php
+class WorkerProcess {
 
+}
+~~~
+
+##访问权限
+类中的所有组成部分都需要加上访问权限：
+~~~
+private $_worker;
+protected $_worker;
+public $worker;
+
+public function setData($data) {
+	$this->_data = $data;
+}
+
+~~~
+
+具体到应用层面，子类可以继承使用的，用protected；不需要继承就可以使用且用意公开的使用public。
 
 ##成员（属性）
+类成员命名方式和[变量](#变量)命名方式基本一致，但私有成员和保护成员需要以下划线开头：
+~~~
+class Result {
+	private $_id = null;
+	protected $_data;
+}
+~~~
 
 ##静态成员
+
 
 ##常量成员
 
