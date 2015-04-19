@@ -16,6 +16,12 @@
   * [字符串](字符串)
   * [数组](#数组)
 * [语句](#语句)
+ * [if](#if)
+ * [三元操作符](#三元操作符)
+ * [switch](#switch)
+ * [for](#for)
+ * [while](#while)
+ * [try/catch](#trycatch)
 * [注释](#注释)
 * [缩进](#缩进)
 
@@ -219,7 +225,143 @@ var ips = [
 ~~~
 
 #语句
+##if
+`if`和`else if`、`else`的示例如下：
+~~~javascript
+if (action == "GET") {
+    
+}
+else if (action == "POST") {
+    
+}
+else {
+    
+}
+~~~
 
+使用条件语句if的时候，禁止把花括号省略掉：
+~~~javascript
+if (action == "PUT")
+    echo "这样写法很糟糕";
+~~~
+
+##三元操作符
+简单的条件判断可以考虑使用三元操作符：
+~~~javascript
+var status = (product["state"] == 1) ? "已上架" : "未上架";
+~~~
+
+如果在比较长的语句中使用三元操作符，需要用括号引住：
+~~~javascript
+var statusString = "产品：" . ((product["state"] == 1) ? "已上架" : "未上架"); 
+~~~
+
+##switch
+可以使用`switch`来枚举一组值，一个良好的`switch`语句示例如下：
+~~~javascript
+switch(action) {
+    case "READ":
+        //...
+        break;
+    case "WRITE":
+        //...
+        break;
+    case "DELETE":
+        //...
+        break;
+    default:
+        //...
+}
+~~~
+
+使用`switch`时要注意适时加入`break`，所有`switch`都必须加上`default`处理。
+
+当`case`中处理代码较多时（比如多于5行），应该将此代码封装成为方法：
+~~~javascript
+switch(action) {
+    case "READ":
+        this._read();
+        break;
+    case "WRITE":
+        this._write();
+        break;
+    case "DELETE":
+        this._delete();
+        break;
+    default:
+
+}
+~~~
+
+##for
+
+可以使用`for`来构造一个循环：
+~~~javascript
+for ($i = 0; $i < 100; $i ++) {
+    //执行代码
+}
+~~~
+
+在`for`常用的变量可以为`i`、`j`、`k`、`m`、`n`，这些变量名按顺序来优先使用：
+~~~javascript
+for (var i = 0; i < 100; i ++) {
+    for (var j = 0; j < 10; j ++) {
+        //执行代码
+    }
+}
+~~~
+通常情况下，`for`的嵌套层次不应超过两层。
+
+还可以用`for`来遍历对象：
+~~~javascript
+for (var key in obj) {
+    console.log("key:" + key + " value:" + obj[key]);
+}
+~~~
+
+##while
+可以用`while`来构造需要条件中断的循环：
+~~~javascript
+while (parentNode != null) {
+    //执行代码
+}
+~~~
+避免使用do-while，而是使用单独的while来代替。
+
+##try/catch
+使用`try-catch`来捕获异常：
+~~~javascript
+try {
+    var elements = $.find("*[pp-action]");
+}
+catch (e) {
+
+}
+~~~
 
 #注释
+所有类、接口、方法、常量、变量、函数、代码块等都应该有注释：
+~~~javascript
+/**
+ * 读取Cookie
+ *
+ * @param string name Cookie名称
+ * @param mixed defaultValue 默认值
+ * @return mixed
+ */
+function pp_cookie(name, defaultValue) {
+   
+}
+~~~
+如同上述代码中所示，注释的描述文字要和参数等有单行的分割。
+
 #缩进
+代码中的缩进使用Tab表示：
+~~~javascript
+	this.bind = function () {
+		_names = arguments;
+		this.change();
+		return this;
+	};
+~~~
+严禁使用2个空格的形式进行缩进。
