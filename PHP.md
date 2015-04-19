@@ -609,3 +609,6 @@ function pp_error($code, array $params = array(), $exit = true) {
  * `body` - 内容主体 
  * `title` - 标题，只用于文章标题
  * `subject` - 主题，相对于标题更加灵活，比如活动主题 
+ * `name` - 名称，比如书名（`bookName`）、人名（`userName`）
+ * `description` - 一个比较简短的描述，比如活动描述`activityDescription`
+ * `summary` - 当对象需要多个描述的时候，除了`description`，还可以添加`summary`，用来表示比`description`更简短的描述
