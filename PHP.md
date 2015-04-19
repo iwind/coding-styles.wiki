@@ -10,10 +10,10 @@
  * [访问权限](#访问权限)
  * [成员（属性）](#成员（属性）)
  * [静态成员](#静态成员)
- * [方法](#方法)
- * [静态方法](#静态方法)
  * [常量成员](#常量成员)
+ * [方法](#方法)
  * [getter & setter](#getter--setter)
+ * [静态方法](#静态方法)
 * [接口](#接口) 
 * [代码块](#代码块)
 * [语句](#语句)
@@ -124,7 +124,7 @@ class WorkerProcess {
 
 ##访问权限
 类中的所有组成部分都需要加上访问权限：
-~~~
+~~~php
 private $_worker;
 protected $_worker;
 public $worker;
@@ -139,7 +139,7 @@ public function setData($data) {
 
 ##成员（属性）
 类成员命名方式和[变量](#变量)命名方式基本一致，但私有成员和保护成员需要以下划线开头：
-~~~
+~~~php
 class Result {
 	private $_id = null;
 	protected $_data;
@@ -148,19 +148,14 @@ class Result {
 
 ##静态成员
 静态成员除了加入`static`之外，其余的和普通成员一致：
-~~~
-public static function service($storage = "default") {
-
-}
-
-private static function _add($data) {
-
-}
+~~~php
+private static $_storages = [];
+public static $instances = [];
 ~~~
 
 ##常量成员
 常量成员使用大写单词，用下划线组合：
-~~~
+~~~php
 class Query {
 	const ACTION_FIND = 1;
 	const ACTION_DELETE = 2;
@@ -170,15 +165,133 @@ class Query {
 }
 ~~~
 
-##getter & setter
-
 ##方法
+方法使用首字母小写的驼峰命名法：
+~~~php
+public function groupByOrder($group, $order = null) {
+	
+}
+~~~
+
+如果是私有（private）方法和保护（protected）方法，使用下划线开头：
+~~~php
+private function _likeExpr($attr, $expr) {
+
+}
+~~~
+
+###getter & setter
+####setter
+`Setter`使用`set+xxx`表示：
+~~~php
+public function setDb($db) {
+   ...
+}
+~~~
+
+####getter
+与Java语言不同，`Getter`不需要加入`get`：
+~~~php
+class User {
+	public function name() {
+		
+	} 
+	
+	public function avatar() {
+		
+	}
+	
+	public function countPages() {
+		
+	} 
+}
+~~~
+
+但静态方法中的`getter`需要加`get`：
+~~~~
+public static function getDbs() {
+
+}
+~~~
 
 ##静态方法
+静态方法基本和[实例方法](#方法)一致：
+~~~php
+public static function service($storage = "default") {
+
+}
+
+private static function _add($data) {
+
+}
+~~~~
+
+####is
+形容词的成员可以用`isXxx`来获取：
+~~~php
+public function isManager() {
+	return true;
+}
+~~~
 
 #接口
+接口和类实现基本一致，只不过所有方法都应该是public：
+~~~php
+interface Storage {
+	const TYPE = "STORAGE";
+
+	public function write($data);
+	public function read($dataId);
+}
+~~~
 
 #代码块
+每一组不同的功能代码应该使用空行分隔： 
+~~~php
+public function query() {
+	//ID
+	$wheres = $this->_wheres;
+	if (!is_null($this->_id)) {
+		...
+	}
+
+	//attrs
+	if (!empty($this->_attrs)) {
+		...
+	}
+
+	//where
+	if ($this->_action != self::ACTION_INSERT && !empty($wheres)) {
+		...
+	}
+
+	//orders
+	if (!empty($this->_orders)) {
+		...
+	}
+
+	//limit & offset
+	if ($this->_limit > -1) {
+		...
+	}
+}
+~~~
+
+每一个函数、方法定义块之间都要用空行分隔：
+~~~php
+public function desc($field = null) {
+	...
+}
+
+public function order($orders) {
+	...
+}
+
+public function limit($limit) {
+	...
+}
+
+~~~
 
 #语句
 
@@ -187,6 +300,8 @@ class Query {
 ##for
 ##foreach
 ##try/catch
+
+##闭包
 
 ##数组
 
