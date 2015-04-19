@@ -208,7 +208,7 @@ class User {
 ~~~
 
 但静态方法中的`getter`需要加`get`：
-~~~~
+~~~~php
 public static function getDbs() {
 
 }
@@ -296,14 +296,172 @@ public function limit($limit) {
 #语句
 
 ##if
+`if`语句和`else if`（不使用缩写）、`else`写法示例如下：
+~~~php
+if ($action == self::TYPE_READ) {
+
+}
+else if ($action == self::TYPE_WRITE) {
+
+}
+else {
+	
+}
+~~~
+
+使用条件语句`if`时应该避免多层的嵌套，下面就是一个糟糕的例子：
+~~~php
+if ($type == "Order") {
+	if ($data != null) {
+		if ($count > 0) {
+			// ... 这样的写法很糟糕 ...
+		}
+	}
+}
+~~~
+
+上面的写法应该改成：
+~~~php
+if ($type != "Order") {
+	return;
+}
+
+if ($data == null) {
+	return null;
+}
+
+if ($count <= 0) {
+	return;
+}
+
+//这里写上处理的代码
+~~~
+
+使用条件语句`if`的时候，禁止把花括号省略掉：
+~~~php
+if ($type == "Order")
+	echo "这样写法很糟糕";
+~~~
+
 ##switch
+可以使用`switch`来枚举一组值，一个良好的`switch`语句示例如下：
+~~~php
+switch($action) {
+	case "READ":
+		//...
+		break;
+	case "WRITE":
+		//...
+		break;
+	case "DELETE":
+		//...
+		break;
+	default:
+		//...
+}
+~~~
+
+使用`switch`时要注意适时加入`break`，所有`switch`都必须加上`default`处理。
+
+当`case`中处理代码较多时（比如多于5行），应该将此代码封装成为方法：
+~~~php
+switch($action) {
+	case "READ":
+		$this->_read();
+		break;
+	case "WRITE":
+		$this->_write();
+		break;
+	case "DELETE":
+		$this->_delete();
+		break;
+	default:
+		
+}
+~~~
+
 ##for
+可以使用`for`来构造一个循环：
+~~~php
+for ($i = 0; $i < 100; $i ++) {
+	//执行代码
+}
+~~~
+
+在`for`常用的变量可以为`$i`、`$j`、`$k`、`$m`、`$n`，这些变量名按顺序来优先使用：
+~~~php
+for ($i = 0; $i < 100; $i ++) {
+	for ($j = 0; $j < 10; $j ++) {
+		//执行代码
+	}
+}
+~~~
+
+通常情况下，`for`的嵌套层次不应超过两层。
+
+##while
+可以用`while`来构造需要条件中断的循环：
+~~~php
+while (($file = readdir($dir)) !== false) {
+	//执行代码
+}
+~~~
+
+避免使用`do-while`，而是使用单独的`while`来代替。
+
 ##foreach
+可以用`foreach`来枚举一个数组中的键（索引）和值：
+~~~php
+foreach ($values as $key => $value) {
+	//执行代码
+}
+~~~
+
+如果不需要用到键值，可以不用`$key`：
+~~~php
+foreach ($values as $value) {
+	//执行代码
+}
+~~~
+
 ##try/catch
+使用`try-catch`来捕获异常：
+~~~php
+try {
+	Db::db()->query();
+}
+catch (Exception $e) {
+
+}
+~~~
 
 ##闭包
+可以使用闭包来更便捷地实现函数的功能：
+~~~php
+usort($values, function ($v1, $v2) {
+	//执行代码
+});
+~~~
 
 ##数组
+应使用新型的写法来书写数组：
+~~~php
+$values = [1, 3, 5, 7, 9];
+~~~
+
+如果初始化数组一行写不下，可以使用多行的方式：
+~~~php
+$ips = [
+	"192.168.1.100",
+	"192.168.1.101",
+	"192.168.1.102",
+	"192.168.1.103",
+	"192.168.1.104",
+	"192.168.1.105",
+];
+~~~
+
+如果数组很短且循环中
 
 #注释
 #杂项
