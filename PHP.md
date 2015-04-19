@@ -12,6 +12,8 @@
  * [静态成员](#静态成员)
  * [方法](#方法)
  * [静态方法](#静态方法)
+ * [常量成员](#常量成员)
+ * [getter & setter](#getter & setter)
 * [接口](#接口) 
 * [代码块](#代码块)
 * [语句](#语句)
@@ -145,9 +147,30 @@ class Result {
 ~~~
 
 ##静态成员
+静态成员除了加入`static`之外，其余的和普通成员一致：
+~~~
+public static function service($storage = "default") {
 
+}
+
+private static function _add($data) {
+
+}
+~~~
 
 ##常量成员
+常量成员使用大写单词，用下划线组合：
+~~~
+class Query {
+	const ACTION_FIND = 1;
+	const ACTION_DELETE = 2;
+	const ACTION_INSERT = 3;
+	const ACTION_SAVE = 4;
+	const ACTION_EXEC = 5;
+}
+~~~
+
+##getter & setter
 
 ##方法
 
