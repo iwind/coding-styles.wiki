@@ -19,6 +19,7 @@
 * [代码块](#代码块)
 * [语句](#语句)
  * [if](#if)
+ * [三元操作符](#三元操作符)
  * [switch](#switch)
  * [while](#while)
  * [try/catch](#trycatch)
@@ -28,6 +29,7 @@
 * [注释](#注释)
 * [缩进](#缩进)
 * [@TODO](#todo)
+* [杂项](#杂项)
 * [常用词汇](#常用词汇)
 
 #基本原则
@@ -391,6 +393,17 @@ if ($type == "Order")
 	echo "这样写法很糟糕";
 ~~~
 
+##三元操作符
+简单的条件判断可以考虑使用三元操作符：
+~~~php
+$status = ($product["state"] == 1) ? "已上架" : "未上架";
+~~~
+
+如果在比较长的语句中使用三元操作符，需要用括号引住：
+~~~php
+echo "产品：" . (($product["state"] == 1) ? "已上架" : "未上架"); 
+~~~
+
 ##switch
 可以使用`switch`来枚举一组值，一个良好的`switch`语句示例如下：
 ~~~php
@@ -578,6 +591,20 @@ function pp_error($code, array $params = array(), $exit = true) {
 ~~~
 
 在代码发布前应先巡视代码中所有的`@TODO`。
+
+#杂项
+##echo
+在程序中的输出，应该只使用`echo`，不要使用`print`：
+~~~php
+echo $name;
+~~~
+
+##exit
+在程序中的退出，应该只使用`exit()`，不要使用`die()`：
+~~~php
+echo $name;
+exit();
+~~~
 
 #常用词汇
 这里整理了一些常用词汇，供在编码中使用：
