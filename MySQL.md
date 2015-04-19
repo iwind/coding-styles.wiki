@@ -9,6 +9,7 @@
 * [类](#类)
  * [类名](#类名)
  * [成员](#成员)
+ * [类常量](#类常量)
  * [方法](#方法)
  * [self](#self)
 * [对象](#对象)
@@ -73,7 +74,7 @@ pp.data.js
 不可以省略上述HTML代码中的`type="text/javascript"`。
 
 #变量
-变量名使用首字母为小写的驼峰命名法：
+变量名使用首字母为小写的驼峰命名法，且在定义常量时需要加入`var`：
 ~~~javascript
 var config = [1, 2, 3];
 var userDataConfig = {
@@ -84,13 +85,13 @@ var userDataConfig = {
 ~~~
 
 #常量
-常量使用大写字母（和数字）用下划线（_）连接，并且加上前缀：
+在程序中值不变的量可以做成常量，常量使用大写字母（和数字）用下划线（_）连接，并且加上前缀：
 ~~~javascript
-window.PP_WEB = "web/js";
-window.PP_LANG = "zh_cn";
+window.PP_POST = "post";
+window.PP_GET = "get";
 ~~~
 
-应禁止不加前缀的（比如上面的`PP_`）常量。
+应禁止不加前缀的（比如上面的`PP_`）全局常量。
 
 #函数
 这里和类方法不同，函数使用小写的单词以下划线连接，并且加入前缀，比如：
@@ -102,7 +103,7 @@ function pp_filter_param(param, filter) {
 ~~~
 
 参数列表后的花括号（`{`），要和参数列表在同一行，且用空格分开：
-~~~
+~~~javascript
 function pp_lang(code) {
   ...
 } 
@@ -134,6 +135,10 @@ window.ActionObject = function (action) {
 要注意，赋值方法语句后要加入分号（`;`）。
 
 ##成员
+Javascript成员可以人为分为两种：
+* 公开的 - 为其他程序提供编程接口的成员
+* 私有的 - 仅在类内部使用的成员
+
 公开成员的命名方法和变量一致，使用首字母小写的驼峰命名法：
 ~~~javascript
 function Loader() {
@@ -142,14 +147,25 @@ function Loader() {
 }
 ~~~
 
-私有的方法使用`var`，并在命名前加入下划线（`_`）：
+私有的成员使用`var`，并在命名前加入下划线（`_`）：
 ~~~javascript
 function Loader() {
     var _params = [];
 }
 ~~~
 
+##类常量
+可以在类中直接定义跟类相关的常量，此时的常量名称不需要加入前缀：
+~~~javascript
+ActionObject.POST = "post";
+ActionObject.GET = "get";
+~~~
+
 ##方法
+Javascript方法可以人为分为两种：
+* 公开的 - 为其他程序提供编程接口的方法
+* 私有的 - 仅在类内部使用的方法
+
 公开方法的命名方法和变量一致，使用首字母小写的驼峰命名法：
 ~~~javascript
 function Loader() {
