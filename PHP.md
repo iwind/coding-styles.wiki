@@ -637,8 +637,12 @@ exit();
  * `one` - 单个记录
  * `all` - 所有记录 
  * `item` - 一组数据中的条目 
+ * `error` - 错误
+ * `config` - 配置 
+ * `option` - 配置中的某个选项
 
 ##业务
+ * `id` - ID
  * `user` - 用户
  * `comment` - 评论
  * `rating` - 评分、星级 
@@ -649,3 +653,4 @@ exit();
  * `name` - 名称，比如书名（`bookName`）、人名（`userName`）
  * `description` - 一个比较简短的描述，比如活动描述`activityDescription`
  * `summary` - 当对象需要多个描述的时候，除了`description`，还可以添加`summary`，用来表示比`description`更简短的描述
+ * `message` - 消息，禁止使用`msg`这样的缩写
