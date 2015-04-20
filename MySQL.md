@@ -46,12 +46,15 @@ users.
 * `xxx_at` - 事件发生的时间戳，常用：`created_at`、`modified_at`（主要用于文件修改）、`updated_at`（其他类型的修改）
 * `count_xxx` - 数量，一般使用复数形式，常用：`count_views`、`count_downloads`、`count_users`
 * `is_xxx` - 判断，一般使用形容词、名词或过去式，常用：`is_visible`、`is_admin`、`is_created`
+* `state` - 状态，可以使用0、1、2 ...等值表示不同的状态
 * 分组：同种类型的字段需要进行分组，比如`user_id`、`user_name`
 
 更多的可用的命名可以参考[词汇表](词汇表)。
 
 #索引
 所有查询应该均要使用到索引，可以用`explain [SQL]`来检查一个查询语句是否使用了索引。
+
+非特殊情况，禁止使用外键约束，转而在应用层保证数据一致性。
 
 #分区
 单表行数最大不能超过200万行，如果超过200行可以考虑使用[分区](http://dev.mysql.com/doc/refman/5.7/en/partitioning.html)。
@@ -79,6 +82,8 @@ SELECT name, age, gender FROM users WHERE id=1024 LIMIT 1
 ~~~sql
 DELETE FROM books WHERE id=100 LIMIT 1
 ~~~
+
+在实际应用中，应尽量避免执行`DELETE`，而是使用`is_deleted`字段来标记某行记录是否已经被删除。
 
 ##update
 所有`update`语句必须加入`WHERE`条件：
