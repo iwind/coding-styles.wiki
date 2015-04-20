@@ -59,7 +59,7 @@ users.
 所有关键词、保留字都使用大写形式：
 ~~~sql
 SELECT * FROM users
-~~
+~~~
 
 ##Delete
 
