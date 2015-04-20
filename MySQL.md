@@ -61,6 +61,20 @@ users.
 SELECT * FROM users
 ~~~
 
-##Delete
+##select
+查询单行数据的时候，必须加入`limit 1`：
+~~~sql
+SELECT * FROM users WHERE id=1024
+~~~
 
-##Limit
+##delete
+所有`delete`语句必须加入`WHERE`条件：
+~~~
+DELETE FROM books WHERE id=100 LIMIT 1
+~~~
+
+##update
+所有`update`语句必须加入`WHERE`条件：
+~~~
+UPDATE books SET name='Learn PHP in 24 Hours' WHERE id=100 LIMIT 1
+~~~
