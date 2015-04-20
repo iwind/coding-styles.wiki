@@ -48,6 +48,8 @@ users.
 * `is_xxx` - 判断，一般使用形容词、名词或过去式，常用：`is_visible`、`is_admin`、`is_created`
 * 分组：同种类型的字段需要进行分组，比如`user_id`、`user_name`
 
+更多的可用的命名可以参考[词汇表](词汇表)。
+
 #索引
 所有查询应该均要使用到索引，可以用`explain [SQL]`来检查一个查询语句是否使用了索引。
 
@@ -62,9 +64,14 @@ SELECT * FROM users
 ~~~
 
 ##select
-查询单行数据的时候，必须加入`limit 1`：
+查询单行数据的时候，必须加入`LIMIT 1`：
 ~~~sql
-SELECT * FROM users WHERE id=1024
+SELECT * FROM users WHERE id=1024 LIMIT 1
+~~~
+
+`SELECT`字段时逗号（`,`）后面需要加入空格：
+~~~sql
+SELECT name, age, gender FROM users WHERE id=1024 LIMIT 1
 ~~~
 
 ##delete
