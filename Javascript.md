@@ -126,9 +126,9 @@ function pp_config()
 ~~~javascript
 var config = [1, 2, 3];
 var userDataConfig = {
-    "name":"Liu",
-    "age":18,
-    "job":"Software Engineer"
+    "name": "Liu",
+    "age": 18,
+    "job": "Software Engineer"
 };
 ~~~
 
@@ -269,11 +269,11 @@ this.parse = function () {
 可以用对象快递地写`key-value`：
 ~~~javascript
 var book = {
-    "name":"Learn Javascript 24 Hours",
-    "author":"Zhang San"
+    "name": "Learn Javascript 24 Hours",
+    "author": "Zhang San"
 };
 ~~~
-其中键值一定要用引号括住，且每一个键值单独占用一行，最后一个键值对应值后面不得加逗号。
+其中键一定要用引号（`"`）括住，冒号后面加入空格，且每一个键值对单独占用一行，最后一个键值对应值后面不得加逗号。
 
 #数据类型
 
@@ -319,7 +319,7 @@ else {
 使用条件语句if的时候，禁止把花括号省略掉：
 ~~~javascript
 if (action == "PUT")
-    echo "这样写法很糟糕";
+    alert("这样写法很糟糕");
 ~~~
 
 ##三元操作符
