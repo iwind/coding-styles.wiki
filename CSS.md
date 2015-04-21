@@ -117,3 +117,12 @@ a.bg {
 	background: #000; /* 特殊背景色 */
 }
 ~~~
+
+#引号
+所有引号都使用双引号：
+~~~css
+a {
+	font-family: "Microsoft yahei", "simhei", "arial"
+}
+~~~
+如上例所示，所有逗号（`,`）后面也要加入空格。
