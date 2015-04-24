@@ -2,7 +2,7 @@
 
 #gzip
 使用gzip来压缩文本文件（`gzip_types`中已经包含了`text/html`）：
-~~~
+~~~nginx
 gzip on;
 gzip_types text/javascript application/javascript  text/css;
 gzip_comp_level 5;
@@ -10,19 +10,19 @@ gzip_comp_level 5;
 
 #post内容尺寸
 当需要上传文件或者提交长文本时，可以设定`client_max_body_size`的值：
-~~~
+~~~nginx
 client_max_body_size 8M;
 ~~~
 
 #隐藏版本号
 可以使用`server_tokens`来隐藏Nginx的版本号。
-~~~
+~~~nginx
 server_tokens off;
 ~~~
 
 #设定fastcgi
 当需要将特定请求转发到后端的CGI程序处理时，可以加入一个`server`：
-~~~
+~~~nginx
 server {
     set $PP_ROOT /opt/root;
 
@@ -51,7 +51,7 @@ server {
 
 #负载均衡
 可以使用`upstream`设置一组负载均衡服务器：
-~~~
+~~~nginx
 
 upstream cp.ppk.servers {
     server 192.168.1.100:8080;
