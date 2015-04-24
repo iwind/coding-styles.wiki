@@ -1,5 +1,24 @@
 这里列出一些Nginx常用的配置。
 
+#普通server
+可以添加一个`server`来供访问静态内容：
+~~~nginx
+server {
+    set $PP_ROOT /opt/root;
+
+    listen 80;
+    server_name mydomain.com;
+
+    charset utf-8;
+    server_tokens off;
+
+    location / {
+        root   $PP_ROOT/web/public;
+        index  index.html index.htm;
+    }
+}
+~~~
+
 #gzip
 使用gzip来压缩文本文件（`gzip_types`中已经包含了`text/html`，不必重新添加）：
 ~~~nginx
