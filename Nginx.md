@@ -30,17 +30,23 @@ gzip_types text/javascript application/javascript  text/css;
 gzip_comp_level 5;
 ~~~
 
+`gzip`通常放到`http`、`server`中，也可以放到`location`中。
+
 #post内容尺寸
 当需要上传文件或者提交长文本时，可以设定`client_max_body_size`的值：
 ~~~nginx
 client_max_body_size 8M;
 ~~~
 
+`client_max_body_size`通常放到`http`、`server`中，也可以放到`location`中。
+
 #隐藏版本号
 可以使用`server_tokens`来隐藏Nginx的版本号。
 ~~~nginx
 server_tokens off;
 ~~~
+
+`server_tokens`通常放到`http`中，也可以放到`server`、`location`中。
 
 #设定fastcgi
 当需要将特定请求转发到后端的CGI程序处理时，可以加入一个`server`：
