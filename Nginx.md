@@ -1,5 +1,8 @@
 这里列出一些Nginx常用的配置。
 
+#参考文档
+* [nginx documentation](http://nginx.org/en/docs/)
+
 #普通server
 可以添加一个`server`来供访问静态内容：
 ~~~nginx
