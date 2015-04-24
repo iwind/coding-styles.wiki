@@ -14,6 +14,12 @@ gzip_comp_level 5;
 client_max_body_size 8M;
 ~~~
 
+#隐藏版本号
+可以使用`server_tokens`来隐藏Nginx的版本号。
+~~~
+server_tokens off;
+~~~
+
 #设定fastcgi
 当需要将特定请求转发到后端的CGI程序处理时，可以加入一个`server`：
 ~~~
@@ -22,6 +28,9 @@ server {
 
     listen 80;
     server_name mydomain.com;
+
+    charset utf-8;
+    server_tokens off;
 
     location / {
         root   $PP_ROOT/web/public;
@@ -34,6 +43,7 @@ server {
         fastcgi_pass   127.0.0.1:9000;
         fastcgi_index  "";
         fastcgi_param  SCRIPT_FILENAME  $PP_ROOT/web/scripts/dispatch.php;
+        fastcgi_hide_header X-Powered-By;
         include        fastcgi_params;
     }
 }
