@@ -1,7 +1,7 @@
 这里列出一些Nginx常用的配置。
 
 #gzip
-使用gzip来压缩文本文件（`gzip_types`中已经包含了`text/html`）：
+使用gzip来压缩文本文件（`gzip_types`中已经包含了`text/html`，不必重新添加）：
 ~~~nginx
 gzip on;
 gzip_types text/javascript application/javascript  text/css;
