@@ -48,3 +48,27 @@ server {
     }
 }
 ~~~
+
+#负载均衡
+可以使用`upstream`设置一组负载均衡服务器：
+~~~
+
+upstream cp.ppk.servers {
+    server 192.168.1.100:8080;
+    server 192.168.1.101:8080;
+    server 192.168.1.102:8080;
+}
+
+server {
+    listen 80;
+    server_name cp.com *.cp.com;
+
+    server_tokens off;
+
+    location / {
+        proxy_hide_header X-Powered-By;
+        proxy_set_header PP-HOST $host;
+        proxy_pass http://cp.ppk.servers;
+    }
+}
+~~~
