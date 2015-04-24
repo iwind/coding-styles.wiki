@@ -35,6 +35,16 @@ do
 done
 ~~~
 
+#read
+可以使用`read`做交互式脚本程序：
+~~~shell
+printf "Your name:"
+read name
+printf "Your age:"
+read age
+echo "You are ${name}, age:${age}"
+~~~
+
 #进度条
 可以使用`printf`和`\r`来在同一行显示数据：
 ~~~shell
