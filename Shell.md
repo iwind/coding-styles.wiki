@@ -3,6 +3,17 @@
 #参考文档
 * [A Beginner's handbook](http://www.freeos.com/guides/lsst/)
 
+#if-else
+可以使用`if`-`else`来根据条件执行不同的命令：
+~~~shell
+if test $1 -gt 0
+then
+   echo "$1 number is positive"
+else
+   echo "$1 number is negative"
+fi
+~~~
+
 #while
 可以使用`while`循环调用：
 ~~~shell
