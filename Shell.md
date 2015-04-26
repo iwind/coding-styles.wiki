@@ -54,3 +54,15 @@ do
    sleep 1
 done
 ~~~
+
+#注释
+使用井号（`#`）对`shell`语句进行注释：
+~~~
+#
+# Print all files
+#
+for file in `ls`
+do
+   echo $file
+done
+~~~
