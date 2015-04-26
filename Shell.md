@@ -2,6 +2,7 @@
 * [常用变量](#常用变量)
 * [if-else](#if-else)
 * [while](#while)
+* [for](#for)
 * [read](#read)
 * [日期](#日期)
 * [数组](#数组)
@@ -48,6 +49,15 @@ do
    printf "${i}\n"
    i=`expr $i + 1`
    sleep 1
+done
+~~~
+
+#for
+可以使用for遍历一组数：
+~~~shell
+for file in `ls`
+do
+   echo $file
 done
 ~~~
 
