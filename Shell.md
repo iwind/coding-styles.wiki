@@ -1,5 +1,15 @@
 一些技巧的脚本
 
+* [参考文档](#参考文档)
+* [常用变量](#常用变量)
+* [if-else](#ifelse)
+* [while](#while)
+* [read](#read)
+* [日期](#日期)
+* [数组](#数组)
+* [进度条](#进度条)
+* [注释](#注释)
+
 #参考文档
 * [A Beginner's handbook](http://www.freeos.com/guides/lsst/)
 
