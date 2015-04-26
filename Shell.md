@@ -3,6 +3,12 @@
 #参考文档
 * [A Beginner's handbook](http://www.freeos.com/guides/lsst/)
 
+#常用变量
+* `$#` 参数数量
+* `$$` 进程PID
+* `$0` 脚本文件名（包含相对路径）
+* `$1`、`$2` ... 第N个参数值
+
 #if-else
 可以使用`if`-`else`来根据条件执行不同的命令：
 ~~~shell
