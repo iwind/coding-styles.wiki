@@ -57,7 +57,7 @@ done
 
 #注释
 使用井号（`#`）对`shell`语句进行注释：
-~~~
+~~~shell
 #
 # Print all files
 #
