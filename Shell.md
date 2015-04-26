@@ -82,6 +82,17 @@ date +"%Y-%m-%d %H:%M:%S"
 | date +%Y |	Displays full year i.e. YYYY	  | 2013  |
 | date +%Z |	alphabetic time zone abbreviation (e.g., EDT)	  | IS  |
 
+#数组
+以下是一个数组的例子，其中`${#arr[@]}`表示数组的元素数量：
+~~~shell
+arr=(1 2 3 4 5)
+
+for ((i = 0; i < ${#arr[@]};i ++))
+do
+   echo ${arr[$i]}
+done
+~~~
+
 #进度条
 可以使用`printf`和`\r`来在同一行显示数据：
 ~~~shell
