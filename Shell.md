@@ -2,7 +2,7 @@
 
 * [参考文档](#参考文档)
 * [常用变量](#常用变量)
-* [if-else](#ifelse)
+* [if-else](#if-else)
 * [while](#while)
 * [read](#read)
 * [日期](#日期)
