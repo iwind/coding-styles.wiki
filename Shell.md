@@ -8,6 +8,7 @@
 * [数组](#数组)
 * [进度条](#进度条)
 * [注释](#注释)
+* [引用文件](#引用文件)
 
 #参考文档
 * [A Beginner's handbook](http://www.freeos.com/guides/lsst/)
@@ -55,9 +56,16 @@ done
 #for
 可以使用for遍历一组数：
 ~~~shell
+#从ls结果中读取文件名
 for file in `ls`
 do
    echo $file
+done
+
+#遍历数字
+for number in 1 2 3
+do
+   echo $number
 done
 ~~~
 
@@ -132,4 +140,10 @@ for file in `ls`
 do
    echo $file
 done
+~~~
+
+#引用文件
+可以使用点（`.`）引用别的`Shell`文件：
+~~~shell
+. `pwd`/ppshell.sh
 ~~~
