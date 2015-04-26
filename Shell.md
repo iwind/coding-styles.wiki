@@ -69,7 +69,7 @@ date +"%Y-%m-%d %H:%M:%S"
 | date +%M |	Displays minute (00..59)	  | 44  |
 | date +%S |	Displays second (00..60)	  | 17  |
 | date +%N |	Displays nanoseconds (000000000..999999999)	  | 573587606  |
-| date +%T |	Displays time; shown as HH:MM:SS Note: Hours in 24 Format	  | 23:44:17  |
+| date +%T |	Displays time; shown as HH:MM:SS. Note: Hours in 24 Format	  | 23:44:17  |
 | date +%u |	Displays day of week (1..7); 1 is Monday	  | 4  |
 | date +%U |	Displays week number of year, with Sunday as first day of week (00..53)	  | 05  |
 | date +%Y |	Displays full year i.e. YYYY	  | 2013  |
