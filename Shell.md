@@ -32,6 +32,28 @@ else
 fi
 ~~~
 
+##常用判断指令
+~~~
+   -d FILE
+          FILE exists and is a directory
+   -e FILE
+          FILE exists
+   -f FILE
+          FILE exists and is a regular file
+   -h FILE
+          FILE exists and is a symbolic link (same as -L)
+   -r FILE
+          FILE exists and is readable
+   -s FILE
+          FILE exists and has a size greater than zero
+   -w FILE
+          FILE exists and is writable
+   -x FILE
+          FILE exists and is executable
+   -z STRING
+          the length of STRING is zero
+~~~
+
 #while
 可以使用`while`循环调用：
 ~~~shell
