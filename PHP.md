@@ -617,4 +617,5 @@ exit();
     --prefix=/opt/php \
     --enable-fpm \
     --enable-mysqlnd --with-mysql --with-pdo-mysql \
+    --enable-zip --with-zlib
 ~~~
