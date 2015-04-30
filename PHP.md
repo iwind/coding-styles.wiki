@@ -30,6 +30,7 @@
 * [缩进](#缩进)
 * [@TODO](#todo)
 * [杂项](#杂项)
+* [编译参数](#编译参数)
 
 #基本原则
 在编写PHP程序时，主要遵循以下几个原则：
@@ -606,4 +607,14 @@ echo $name;
 ~~~php
 echo $name;
 exit();
+~~~
+
+
+#编译参数
+常用的编译参数如下： 
+~~~
+./configure \
+    --prefix=/opt/php \
+    --enable-fpm \
+    --enable-mysqlnd --with-mysql \
 ~~~
