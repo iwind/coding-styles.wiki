@@ -612,7 +612,7 @@ exit();
 
 #编译参数
 在Unix和Linux下的常用的编译参数如下： 
-~~~
+~~~shell
 ./configure \
     --prefix=/opt/php \
     --enable-fpm \
