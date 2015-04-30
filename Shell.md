@@ -35,23 +35,23 @@ fi
 ##常用判断指令
 ~~~
    -d FILE
-          FILE exists and is a directory
+          FILE存在，且是一个目录 
    -e FILE
-          FILE exists
+          FILE存在
    -f FILE
-          FILE exists and is a regular file
+          FILE存在且是一个普通文件
    -h FILE
-          FILE exists and is a symbolic link (same as -L)
+          FILE存在且是一个软链接(同-L)
    -r FILE
-          FILE exists and is readable
+          FILE存在且可读
    -s FILE
-          FILE exists and has a size greater than zero
+          FILE存在且文件内容尺寸大于0
    -w FILE
-          FILE exists and is writable
+          FILE存在且可写
    -x FILE
-          FILE exists and is executable
+          FILE存在且可执行
    -z STRING
-          the length of STRING is zero
+          字符串STRING的长度为0
 ~~~
 
 #while
