@@ -611,7 +611,7 @@ exit();
 
 
 #编译参数
-常用的编译参数如下： 
+在Unix和Linux下的常用的编译参数如下： 
 ~~~
 ./configure \
     --prefix=/opt/php \
