@@ -35,24 +35,15 @@ fi
 ##常用文件判断指令
 可以使用`man test`来查看其他指令
 ~~~
-   -d FILE
-          FILE存在，且是一个目录 
-   -e FILE
-          FILE存在
-   -f FILE
-          FILE存在且是一个普通文件
-   -h FILE
-          FILE存在且是一个软链接(同-L)
-   -r FILE
-          FILE存在且可读
-   -s FILE
-          FILE存在且文件内容尺寸大于0
-   -w FILE
-          FILE存在且可写
-   -x FILE
-          FILE存在且可执行
-   -z STRING
-          字符串STRING的长度为0
+-d FILE  FILE存在，且是一个目录 
+-e FILE  FILE存在
+-f FILE  FILE存在且是一个普通文件
+-h FILE  FILE存在且是一个软链接(同-L)
+-r FILE  FILE存在且可读
+-s FILE  FILE存在且文件内容尺寸大于0
+-w FILE  FILE存在且可写
+-x FILE  FILE存在且可执行
+-z STRING  字符串STRING的长度为0
 ~~~
 
 #while
