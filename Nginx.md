@@ -3,6 +3,11 @@
 #参考文档
 * [nginx documentation](http://nginx.org/en/docs/)
 
+#常用编译参数
+~~~shell
+./configure --prefix=/opt/nginx --with-http_ssl_module
+~~~
+
 #普通server
 可以添加一个`server`来供访问静态内容：
 ~~~nginx
