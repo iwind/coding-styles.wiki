@@ -10,10 +10,12 @@ UserId
 ~~~
 _Status
 _Other
+_Msg
 ~~~
 比如：
 ~~~erlang
 receive 
 	{Pid, _Msg} ->
 		...
+end
 ~~~
