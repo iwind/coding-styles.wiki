@@ -107,7 +107,7 @@ server {
 ~~~
 
 #lua支持
-# 安装lua-nginx模块
+## 安装lua-nginx模块
  * 下载https://github.com/openresty/lua-nginx-module/releases
  * yum instlal lua-devel
  * ./configure ... --add-module=/opt/softwares/lua-nginx-module-0.10.2/
