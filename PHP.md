@@ -616,7 +616,7 @@ exit();
 ./configure \
     --prefix=/opt/php \
     --enable-fpm \
-    --enable-mysqlnd --with-mysql --with-pdo-mysql \
+    --enable-mysqlnd --with-pdo-mysql \
     --enable-zip --with-zlib \
     --enable-mbstring \
     --with-curl
