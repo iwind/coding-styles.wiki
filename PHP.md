@@ -611,6 +611,15 @@ exit();
 
 
 #编译参数
+
+## 编译之前
+编译之前先安装libxml2
+~~~shell
+yum install libxml2-devel
+yum install curl-devel
+~~~
+
+## 编译
 在Unix和Linux下的常用的编译参数如下： 
 ~~~shell
 ./configure \
