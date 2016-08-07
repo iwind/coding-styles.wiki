@@ -617,6 +617,7 @@ exit();
 ~~~shell
 yum install libxml2-devel
 yum install curl-devel
+yum install autoconf
 ~~~
 
 ## 编译
