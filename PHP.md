@@ -186,7 +186,7 @@ public function setData($data) {
 
 ~~~
 
-具体到应用层面，子类可以继承使用的，用protected；不需要继承就可以使用且用意公开的使用public。
+具体到应用层面，子类可以继承使用的，用protected；不需要继承就可以使用且用于公开的使用public。
 
 ##成员（属性）
 类成员命名方式和[变量](#变量)命名方式基本一致，但私有成员和保护成员需要以下划线开头：
@@ -235,7 +235,7 @@ private function _likeExpr($attr, $expr) {
 
 ###getter & setter
 ####setter
-`Setter`使用`set+xxx`表示：
+`Setter`使用`set+Xxx`表示：
 ~~~php
 public function setDb($db) {
    ...
