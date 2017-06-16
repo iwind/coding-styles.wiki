@@ -10,10 +10,10 @@
 * [注释](#注释)
 * [引用文件](#引用文件)
 
-#参考文档
+# 参考文档
 * [A Beginner's handbook](http://www.freeos.com/guides/lsst/)
 
-#常用变量
+# 常用变量
 * `$#` - 参数数量
 * `$$` - 进程PID
 * `$*` - 参数列表
@@ -21,7 +21,7 @@
 * `$1`、`$2` ... 第N个参数值
 * `$?` - 最近一次的错误的代码
 
-#if-else
+# if-else
 可以使用`if`-`else`来根据条件执行不同的命令：
 ~~~shell
 if test $1 -gt 0
@@ -32,7 +32,7 @@ else
 fi
 ~~~
 
-##常用文件判断指令
+## 常用文件判断指令
 可以使用`man test`来查看其他指令
 ~~~
 -d FILE  FILE存在，且是一个目录 
@@ -46,7 +46,7 @@ fi
 -z STRING  字符串STRING的长度为0
 ~~~
 
-#while
+# while
 可以使用`while`循环调用：
 ~~~shell
 while [ 1 ]
@@ -67,7 +67,7 @@ do
 done
 ~~~
 
-#for
+# for
 可以使用for遍历一组数：
 ~~~shell
 #从ls结果中读取文件名
@@ -76,14 +76,14 @@ do
    echo $file
 done
 
-#遍历数字
+# 遍历数字
 for number in 1 2 3
 do
    echo $number
 done
 ~~~
 
-#read
+# read
 可以使用`read`做交互式脚本程序：
 ~~~shell
 printf "Your name:"
@@ -93,7 +93,7 @@ read age
 echo "You are ${name}, age:${age}"
 ~~~
 
-#日期
+# 日期
 可以使用`date`获取日期，使用`+格式化字符串`来格式化：
 ~~~shell
 date +"%Y-%m-%d %H:%M:%S"
@@ -123,7 +123,7 @@ date +"%Y-%m-%d %H:%M:%S"
 | date +%Y |	Displays full year i.e. YYYY	  | 2013  |
 | date +%Z |	alphabetic time zone abbreviation (e.g., EDT)	  | IS  |
 
-#数组
+# 数组
 以下是一个数组的例子，其中`${#arr[@]}`表示数组的元素数量：
 ~~~shell
 arr=(1 2 3 4 5)
@@ -134,7 +134,7 @@ do
 done
 ~~~
 
-#进度条
+# 进度条
 可以使用`printf`和`\r`来在同一行显示数据：
 ~~~shell
 for (( i = 0; i <= 100; i ++ ))
@@ -144,7 +144,7 @@ do
 done
 ~~~
 
-#注释
+# 注释
 使用井号（`#`）对`shell`语句进行注释：
 ~~~shell
 #
@@ -156,7 +156,7 @@ do
 done
 ~~~
 
-#引用文件
+# 引用文件
 可以使用点（`.`）引用别的`Shell`文件：
 ~~~shell
 . `pwd`/ppshell.sh
